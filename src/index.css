@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #0a0a0c;
+  --color-ghost: #f5f5f7;
+  --color-accent: #b613ec;
+  --color-accent-gold: #c9a84c;
+  --color-surface: #121215;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-4xl: 3rem;
+  --radius-full: 9999px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-obsidian text-ghost font-sans antialiased selection:bg-accent selection:text-ghost;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Global Noise Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  filter: url(#noiseFilter);
+}
+
+/* Base Headings */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-sans font-bold tracking-tight text-ghost;
+}
+
+h1.drama, h2.drama, h3.drama {
+  @apply font-serif italic font-normal tracking-normal;
+}
+
+/* Utilities */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.clip-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
